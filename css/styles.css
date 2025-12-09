@@ -1,0 +1,196 @@
+/* -------------------------------------------------------
+   VARIABLES
+-------------------------------------------------------- */
+:root {
+    --font-base: "Arial", sans-serif;
+    --font-title: "Georgia", serif;
+
+    --color-bg: #C3979F;
+    --color-text: #222;
+    --color-accent: #333;
+
+    --spacing-s: 0.5rem;
+    --spacing-m: 1rem;
+    --spacing-l: 2rem;
+    --spacing-xl: 4rem;
+
+    --max-width: 1200px;
+}
+
+/* -------------------------------------------------------
+   BASE GLOBALE ( DESKTOP FIRST )
+-------------------------------------------------------- */
+* {
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: var(--font-base);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+main {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto var(--spacing-xl);
+    padding: 0 var(--spacing-m);
+}
+
+/* -------------------------------------------------------
+   HEADER + NAV 
+-------------------------------------------------------- */
+header {
+    width: 100%;
+    background:#EFD9CE;
+    padding: var(--spacing-l) 0;
+    text-align: center;
+    margin-bottom: var(--spacing-l);
+}
+
+h1 {
+    font-family: var(--font-title);
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin-bottom: var(--spacing-s);
+}
+
+nav { 
+    
+    ul {
+    display: flex;
+    flex-direction: row; 
+    gap: var(--spacing-l);
+    justify-content: center;
+        }
+
+    a {
+    text-decoration: none;
+    color: var(--color-accent);
+        }
+}
+
+/* -------------------------------------------------------
+   ARTICLES 
+-------------------------------------------------------- */
+.articles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-l);
+    margin-bottom: var(--spacing-xl);
+}
+
+.sujet {
+    border: 1px solid var(--color-accent);
+    border-radius: 6px;
+    padding: var(--spacing-l);
+    background: #FFFFFF;
+    aspect-ratio: 1 / 1; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    
+    img {
+  width: 100%;
+  height: 80%;  
+  object-fit: cover; 
+  object-position: center;
+  margin-bottom: 1rem;
+        }
+
+    h2 {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+        }    
+ 
+    p {
+    font-size: 0.8rem;
+    text-align: center;
+    }
+}
+
+
+/* -------------------------------------------------------
+   ASIDE 
+-------------------------------------------------------- */
+.auteur {
+    border: 1px solid var(--color-accent);
+    padding: var(--spacing-s);
+    border-radius: 6px;
+    background: #f0f0f0;
+    margin-bottom: var(--spacing-s);
+
+    p {
+    font-size: 0.8rem;
+    margin-bottom: var(--spacing-s);
+    }
+    
+    h3 {
+    font-family: var(--font-title);
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-s);
+    } 
+}
+
+/* -------------------------------------------------------
+   FOOTER
+-------------------------------------------------------- */
+footer {
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* -------------------------------------------------------
+   RESPONSIVE ( TABLETTE & MOBILE )
+-------------------------------------------------------- */
+/* Tablette */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .articles {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-m);
+    }
+        
+    .sujet {
+        aspect-ratio: auto; 
+        padding: var(--spacing-m);
+     
+     img {
+        height: 160px;
+        }
+    }
+
+    nav ul {
+        flex-direction: row; 
+        justify-content: center;
+        gap: var(--spacing-l);
+        font-size: 1rem;
+    } 
+  }
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .articles {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-m);
+
+        h2 {
+        font-size: 1.1rem;
+        }
+    }
+
+    nav ul {
+        font-size: 0.9rem;
+        gap: var(--spacing-m);
+    }
+}
